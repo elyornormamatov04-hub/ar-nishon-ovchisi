@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120c24">
+<title>AR Nishon Ovchisi – O‘yin</title>
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- Everything inside #app is also the WebXR DOM overlay during AR sessions -->
+<div id="app">
+
+  <!-- ===================== MENU ===================== -->
+  <section id="menu" class="screen active">
+    <div class="menu-top">
+      <h1 class="logo">AR NISHON<br>OVCHISI</h1>
+      <p class="tagline">Xonangizdagi jonzotlar va nishonlarni ovlang!</p>
+      <div id="arBadge" class="badge">AR tekshirilmoqda…</div>
+    </div>
+    <div class="card rules">
+      <b>MAQSAD:</b> vaqt tugaguncha barcha nishon va jonzotlarni yo‘q qiling.<br>
+      <b>BOSHQARUV:</b> polni skanerlang → maydonni joylashtiring → ekranga tegib oting. Telefonni harakatlantirib mo‘ljal oling.
+    </div>
+    <div class="menu-buttons">
+      <button class="btn green big" data-go="levels">O‘YNASH</button>
+      <button class="btn orange" data-go="board">REYTING</button>
+      <button class="btn dark" data-go="help">QANDAY O‘YNALADI</button>
+      <button class="btn dark" data-go="settings">SOZLAMALAR</button>
+      <a class="btn dark" href="index.html">BOSH SAHIFA</a>
+    </div>
+  </section>
+
+  <!-- ===================== LEVELS ===================== -->
+  <section id="levels" class="screen">
+    <h2 class="title">DARAJANI TANLANG</h2>
+    <div id="levelList" class="level-list"></div>
+    <button class="btn dark" data-go="menu">ORQAGA</button>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section id="settings" class="screen">
+    <div class="card modal">
+      <h2 class="title">SOZLAMALAR</h2>
+      <div class="rows">
+        <label class="row"><span>Ovoz effektlari</span><input type="checkbox" id="setSound" class="switch"></label>
+        <label class="row"><span>Ovoz balandligi</span><input type="range" id="setVolume" min="0" max="1" step="0.05"></label>
+        <label class="row"><span>Tebranish (vibratsiya)</span><input type="checkbox" id="setVibration" class="switch"></label>
+        <label class="row"><span>Maslahatlarni ko‘rsatish</span><input type="checkbox" id="setHints" class="switch"></label>
+        <div class="row col"><span>Mo‘ljal olish usuli</span>
+          <div class="seg" id="setAim"><button data-v="0">TEGINISH NUQTASI</button><button data-v="1">TELEFON HARAKATI</button></div></div>
+        <div class="row col"><span>Maydon o‘lchami (AR)</span>
+          <div class="seg" id="setSize"><button data-v="0">STOL 70sm</button><button data-v="1">XONA 1.2m</button><button data-v="2">POL 2m</button></div></div>
+        <div class="row col"><span>O‘yin rejimi</span>
+          <div class="seg" id="setMode"><button data-v="0">AR (KAMERA)</button><button data-v="1">3D (KAMERASIZ)</button></div></div>
+        <label class="row"><span>Barcha darajalarni ochish</span><input type="checkbox" id="setUnlock" class="switch"></label>
+        <button class="btn red small" id="resetBtn">NATIJALARNI TOZALASH</button>
+      </div>
+      <button class="btn orange" id="settingsBack">ORQAGA</button>
+    </div>
+  </section>
+
+  <!-- ===================== HELP ===================== -->
+  <section id="help" class="screen">
+    <div class="card modal scroll">
+      <h2 class="title">QANDAY O‘YNALADI</h2>
+      <h3>1. Boshlash</h3><p>O‘YNASH → darajani tanlang. Brauzer kamera ruxsatini so‘rasa – ruxsat bering.</p>
+      <h3>2. Skanerlash</h3><p>Kamerani polga yoki stolga qarating va telefonni sekin harakatlantiring. Sirt topilsa, yashil halqa paydo bo‘ladi.</p>
+      <h3>3. Joylashtirish</h3><p>Halqani kerakli joyga qarating va ekranga teging – o‘yin maydoni real sirtda paydo bo‘ladi.</p>
+      <h3>4. Otish</h3><p>Ekranga teging – energiya shari tekkan joyingizga uchadi. “Telefon harakati” rejimida o‘q markazdagi mo‘ljalga uchadi: telefonni burib nishonga oling.</p>
+      <h3>5. Obyektlar</h3>
+      <ul class="legend">
+        <li><i style="background:#eb2833"></i>Nishon – 100 ball (harakatlanuvchi 150)</li>
+        <li><i style="background:#54c74d"></i>Yashil jonzot – yuradi, 150 ball</li>
+        <li><i style="background:#9ea8bd"></i>Dubulg‘ali jonzot – 2 marta tegish kerak</li>
+        <li><i style="background:#bf8c52"></i>Qal’a – buzing: yiqilgan jonzot 200 ball</li>
+        <li><i style="background:#ff409e"></i>Dron – kristall tomon uchadi; yetsa −1 hayot</li>
+        <li><i style="background:#15151a"></i>Qora bomba – TEGMANG: −1 hayot</li>
+        <li><i style="background:#ffc72e"></i>Oltin tanga – +50 ball, +3 soniya</li>
+        <li><i style="background:#ff3359"></i>Yurak – +1 hayot</li>
+      </ul>
+      <h3>6. G‘alaba</h3><p>Vaqt tugaguncha barcha nishon va jonzotlarni yo‘q qiling. Vaqt yoki 3 ta hayot tugasa – o‘yin tugaydi. Ketma-ket tegishlar KOMBO beradi (×2 gacha).</p>
+      <h3>7. Tugmalar</h3><p>II – pauza, QAYTA – darajani qaytadan boshlash, SURAT – skrinshot saqlash.</p>
+      <button class="btn orange" data-go="menu">ORQAGA</button>
+    </div>
+  </section>
+
+  <!-- ===================== LEADERBOARD ===================== -->
+  <section id="board" class="screen">
+    <div class="card modal scroll">
+      <h2 class="title">REYTING</h2>
+      <div id="boardList"></div>
+      <button class="btn orange" data-go="menu">ORQAGA</button>
+    </div>
+  </section>
+
+  <!-- ===================== GAME ===================== -->
+  <section id="game" class="screen">
+    <div id="hud" class="hidden">
+      <div class="topbar xr-block">
+        <button class="btn sq orange" id="pauseBtn">II</button>
+        <div class="stat"><small>BALL</small><b id="hudScore">0</b></div>
+        <div class="stat"><small>VAQT</small><b id="hudTime">60</b></div>
+        <div class="stat"><small>HAYOT</small><b id="hudLives" class="hearts"></b></div>
+        <button class="btn sq teal" id="restartBtn">QAYTA</button>
+      </div>
+      <div class="objectives" id="hudObj"></div>
+      <div class="combo" id="hudCombo"></div>
+      <div class="crosshair" id="crosshair"><span></span></div>
+      <div class="hint" id="hudHint"></div>
+      <button class="btn photo xr-block" id="photoBtn">SURAT</button>
+    </div>
+
+    <div id="scanPanel" class="bottom-card xr-block hidden">
+      <div class="scan-anim"><span></span></div>
+      <h3>SIRTNI SKANERLANG</h3>
+      <p id="scanStatus">Kamerani polga yoki stolga qarating va telefonni sekin harakatlantiring.</p>
+      <button class="btn dark small" data-exit>‹ MENYU</button>
+    </div>
+
+    <div id="placePanel" class="bottom-card xr-block hidden">
+      <h3>MAYDONNI JOYLASHTIRING</h3>
+      <p id="placeHint">Halqani sirtga qarating va ekranga teging</p>
+      <div class="seg" id="placeSize"><button data-v="0">STOL</button><button data-v="1">XONA</button><button data-v="2">POL</button></div>
+      <button class="btn green" id="placeBtn">JOYLASHTIRISH</button>
+      <button class="btn dark small" data-exit>‹ MENYU</button>
+    </div>
+
+    <div id="briefPanel" class="overlay xr-block hidden">
+      <div class="card modal">
+        <small id="briefLevel"></small>
+        <h2 id="briefTitle"></h2>
+        <p id="briefTag"></p>
+        <p class="accent" id="briefStats"></p>
+        <p class="objective" id="briefObj"></p>
+        <pre id="briefRules"></pre>
+        <button class="btn green big" id="startBtn">BOSHLASH</button>
+        <div class="row2"><button class="btn dark" id="moveBtn">KO‘CHIRISH</button><button class="btn dark" data-exit>MENYU</button></div>
+      </div>
+    </div>
+
+    <div id="countdown" class="countdown hidden"></div>
+
+    <div id="pausePanel" class="overlay xr-block hidden">
+      <div class="card modal narrow">
+        <h2 class="title">PAUZA</h2>
+        <button class="btn green" id="resumeBtn">DAVOM ETISH</button>
+        <button class="btn orange" id="restartBtn2">QAYTA BOSHLASH</button>
+        <button class="btn dark" id="moveBtn2">MAYDONNI KO‘CHIRISH</button>
+        <button class="btn red" data-exit>BOSH MENYU</button>
+      </div>
+    </div>
+
+    <div id="resultPanel" class="overlay xr-block hidden">
+      <div class="card modal">
+        <h2 id="resTitle"></h2>
+        <p id="resReason"></p>
+        <div class="stars" id="resStars"><i></i><i></i><i></i></div>
+        <div id="resStats" class="res-stats"></div>
+        <button class="btn green big" id="nextBtn">KEYINGI DARAJA</button>
+        <div class="row3"><button class="btn orange" id="retryBtn">QAYTA</button><button class="btn yellow" id="photoBtn2">SURAT</button><button class="btn dark" data-exit>MENYU</button></div>
+      </div>
+    </div>
+
+    <div id="modeBanner" class="mode-banner hidden"></div>
+  </section>
+
+  <div id="flash" class="flash"></div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
