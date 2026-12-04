@@ -1,0 +1,57 @@
+/* AR Nishon Ovchisi – landing page */
+:root { --bg: #120c24; --panel: #211739; --panel2: #2f2350; --orange: #ff9e1c; --teal: #2ec4b6; --green: #40e680; --text: #f6f2ff; --muted: #b3a6d4; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #3a2470 0%, transparent 60%), var(--bg); color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+a { color: inherit; }
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 12px clamp(16px, 4vw, 48px); background: rgba(18,12,36,.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,158,28,.2); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.nav nav { display: flex; gap: 18px; flex-wrap: wrap; } .nav nav a { text-decoration: none; color: var(--muted); font-weight: 600; } .nav nav a:hover { color: var(--orange); }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: clamp(28px, 6vw, 80px) clamp(16px, 6vw, 90px); }
+.pill { display: inline-block; padding: 6px 12px; border-radius: 99px; background: rgba(255,158,28,.15); color: var(--orange); font-weight: 700; font-size: 13px; }
+h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 14px 0; text-shadow: 0 0 30px rgba(255,158,28,.35); }
+.hero p { color: var(--muted); font-size: 18px; max-width: 560px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 22px; border-radius: 16px; font-weight: 800; text-decoration: none;
+  background: var(--panel2); border: 1px solid rgba(255,255,255,.12); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.btn.primary { background: linear-gradient(135deg, #ffb347, #ff8a00); color: #1b1030; border: 0; }
+.note { font-size: 14px !important; } .note.ok { color: var(--green) !important; }
+.hero-art { display: flex; justify-content: center; }
+.phone { width: 270px; height: 540px; border-radius: 38px; padding: 12px; background: #0b0716; box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 2px #3a2d5c; animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-12px) rotate(1deg); } }
+.screen-art { position: relative; height: 100%; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(#b9b2a6 0 48%, #8e867a 48% 50%, #a77d52 50% 100%); }
+.ring { position: absolute; left: 10%; right: 10%; top: 58%; height: 22%; border-radius: 50%; background: #33224d; box-shadow: 0 0 0 5px #ff9e1c, 0 10px 20px rgba(0,0,0,.5); }
+.ring.r2 { left: 30%; right: 30%; top: 63%; height: 12%; background: transparent; box-shadow: 0 0 0 2px #2ec4b6; }
+.creature { position: absolute; left: 43%; top: 52%; width: 40px; height: 46px; border-radius: 50% 50% 40% 40%; background: #54c74d; animation: hop 1s ease-in-out infinite; }
+.creature i { position: absolute; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: inset 3px 3px 0 #14141a; }
+.creature i:first-child { left: 7px; } .creature i:last-child { right: 7px; }
+@keyframes hop { 50% { transform: translateY(-8px); } }
+.target { position: absolute; left: 20%; top: 55%; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(#ffc72e 0 18%, #eb2833 19% 38%, #fff 39% 58%, #eb2833 59% 78%, #fff 79%); }
+.target.t2 { left: 70%; top: 60%; }
+.crate { position: absolute; left: 60%; top: 62%; width: 24px; height: 24px; background: #a7703b; border: 3px solid #5e3a1a; }
+.crate.c2 { top: 54%; left: 62%; }
+.hud { position: absolute; top: 12px; left: 10px; right: 10px; display: flex; justify-content: space-between; background: rgba(21,15,38,.85);
+  border-radius: 12px; padding: 7px 10px; font-size: 12px; font-weight: 800; } .hud .hearts { color: #ff4d6a; }
+.section { padding: 50px clamp(16px, 6vw, 90px); }
+.section h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 22px; } .section h2::after { content: ""; display: block; width: 60px; height: 4px; border-radius: 4px; background: var(--orange); margin-top: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.feat { background: var(--panel); border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.06); transition: transform .2s; }
+.feat:hover { transform: translateY(-4px); border-color: rgba(255,158,28,.4); }
+.feat b { font-size: 28px; } .feat h3 { margin: 8px 0 6px; } .feat p { margin: 0; color: var(--muted); }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lv { background: var(--panel); border-radius: 20px; padding: 20px; border-top: 5px solid var(--c); }
+.lv span { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #1b1030; font-weight: 900; align-items: center; justify-content: center; font-size: 22px; }
+.lv h3 { margin: 10px 0 4px; } .lv p { margin: 0; color: var(--muted); }
+.steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 12px; max-width: 760px; }
+.steps li { counter-increment: s; background: var(--panel); border-radius: 16px; padding: 14px 16px 14px 62px; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  background: var(--orange); color: #1b1030; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tech div { background: var(--panel2); border-radius: 18px; padding: 18px; } .tech h3 { margin: 0 0 6px; color: var(--teal); } .tech p { margin: 0; color: var(--muted); }
+footer { padding: 30px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; } .hero-art { order: -1; } .phone { width: 210px; height: 420px; } .nav nav { display: none; } }
